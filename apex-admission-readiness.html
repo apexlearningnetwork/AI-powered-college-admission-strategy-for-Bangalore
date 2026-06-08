@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Admission Readiness Report 2026 | Apex Learning Network</title>
+  <meta name="description" content="Find out which Bangalore colleges you qualify for in 2026. Get a free personalised AI-powered admission readiness report in 60 seconds — by Apex Learning Network." />
+  <meta property="og:title" content="Your Free AI Admission Readiness Report 2026" />
+  <meta property="og:description" content="Answer 7 questions. Get your personalised college shortlist for Bangalore admissions 2026." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0F;
+      --surface: #111118;
+      --card: #16161F;
+      --border: #2A2A3A;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dim: #8A6E2F;
+      --text: #F0EDE8;
+      --muted: #8A8799;
+      --accent: #4A7FA5;
+      --green: #4CAF82;
+      --red: #C94C4C;
+      --orange: #C97A4C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .tool-root {
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      top: -200px; right: -100px;
+    }
+    .orb2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(74,127,165,0.06) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+    }
+
+    .content-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 48px; }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .brand-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Progress ── */
+    .step-counter {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 100px;
+      height: 3px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+      border-radius: 100px;
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ── Question Card ── */
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .question-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+    }
+
+    .q-number {
+      font-size: 11px; color: var(--gold-dim);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 12px; font-weight: 500;
+    }
+    .q-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 400; line-height: 1.35;
+      color: var(--text); margin-bottom: 28px;
+    }
+    .q-sub {
+      font-size: 13px; color: var(--muted);
+      margin-top: -20px; margin-bottom: 24px; line-height: 1.5;
+    }
+
+    /* ── Options ── */
+    .options-grid { display: grid; gap: 10px; }
+    .options-grid.two-col { grid-template-columns: 1fr 1fr; }
+
+    .option-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-btn:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.05);
+      transform: translateY(-1px);
+    }
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      color: var(--gold-light);
+    }
+    .option-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* ── Text Input ── */
+    .text-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-input:focus { border-color: rgba(201,168,76,0.5); }
+    .text-input::placeholder { color: var(--muted); }
+
+    /* ── Nav Buttons ── */
+    .nav-row {
+      display: flex; gap: 12px;
+      justify-content: space-between; align-items: center;
+      margin-top: 24px;
+    }
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 20px;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-back:hover { border-color: var(--muted); color: var(--text); }
+
+    .btn-next {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+      border: none; border-radius: 10px;
+      padding: 14px 28px;
+      color: #0A0A0F;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; letter-spacing: 0.3px;
+    }
+    .btn-next:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+    }
+    .btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ── Loading ── */
+    .loading-screen {
+      text-align: center; padding: 60px 20px;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .loading-orb {
+      width: 80px; height: 80px;
+      margin: 0 auto 32px; position: relative;
+    }
+    .loading-ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--gold);
+      animation: spin 1.2s linear infinite;
+    }
+    .loading-ring:nth-child(2) {
+      inset: 8px; border-top-color: var(--accent);
+      animation-duration: 1.8s; animation-direction: reverse;
+    }
+    .loading-dot {
+      position: absolute; inset: 28px;
+      background: radial-gradient(circle, rgba(201,168,76,0.4), transparent);
+      border-radius: 50%;
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes glow { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    .loading-steps {
+      list-style: none; display: flex; flex-direction: column;
+      gap: 10px; margin: 28px auto 0; text-align: left; max-width: 320px;
+    }
+    .loading-step {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13px; color: var(--muted);
+      transition: all 0.4s ease;
+    }
+    .loading-step.active { color: var(--text); }
+    .loading-step.done  { color: var(--green); }
+    .step-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0; transition: all 0.4s;
+    }
+    .loading-step.active .step-check { border-color: var(--gold); background: rgba(201,168,76,0.15); }
+    .loading-step.done  .step-check  { border-color: var(--green); background: rgba(76,175,130,0.15); color: var(--green); }
+
+    /* ── Results ── */
+    .result-screen { animation: fadeIn 0.6s ease; }
+
+    .result-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px; margin-bottom: 20px;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .result-header::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .score-circle-wrap {
+      width: 100px; height: 100px;
+      margin: 0 auto 20px; position: relative;
+    }
+    .score-circle-wrap svg { transform: rotate(-90deg); }
+    .score-number {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .score-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; line-height: 1;
+    }
+    .score-lbl { font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    .result-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; margin-bottom: 8px;
+    }
+    .readiness-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .badge-high   { background: rgba(76,175,130,0.15); color: var(--green);  border: 1px solid rgba(76,175,130,0.25); }
+    .badge-medium { background: rgba(201,168,76,0.15); color: var(--gold);   border: 1px solid rgba(201,168,76,0.25); }
+    .badge-low    { background: rgba(201,76,76,0.15);  color: var(--red);    border: 1px solid rgba(201,76,76,0.25); }
+
+    .result-headline {
+      font-size: 15px; color: var(--muted);
+      margin-top: 16px; line-height: 1.6; font-style: italic;
+    }
+
+    /* ── Report Summary ── */
+    .report-summary {
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-key { color: var(--muted); }
+    .summary-val { color: var(--text); font-weight: 500; }
+
+    /* ── Section Title ── */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; margin-bottom: 14px;
+      color: var(--text); display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ── College Cards ── */
+    .college-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 10px;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 16px; transition: all 0.2s;
+    }
+    .college-card:hover { border-color: rgba(201,168,76,0.2); transform: translateX(2px); }
+    .college-name  { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .college-meta  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .college-highlight { color: var(--gold); }
+    .college-chance { flex-shrink: 0; text-align: right; }
+    .chance-pill {
+      display: inline-block; padding: 4px 10px;
+      border-radius: 100px; font-size: 11px; font-weight: 500; margin-bottom: 4px;
+    }
+    .chance-high   { background: rgba(76,175,130,0.15); color: var(--green); }
+    .chance-medium { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+    .chance-reach  { background: rgba(74,127,165,0.15); color: #7AB0D0; }
+    .college-fee   { font-size: 12px; color: var(--muted); }
+
+    /* ── Insights ── */
+    .insight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 10px;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .insight-icon  { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .insight-text  { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .insight-text strong { color: var(--text); font-weight: 500; }
+
+    /* ── Urgency ── */
+    .urgency-note {
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 12px; padding: 14px 18px;
+      font-size: 13px; color: var(--gold);
+      margin-top: 10px; display: flex; gap: 10px; align-items: flex-start;
+    }
+
+    /* ── AI Badge ── */
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 4px 12px; margin-bottom: 20px;
+    }
+    .ai-dot {
+      width: 5px; height: 5px;
+      background: var(--accent); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    /* ── CTA ── */
+    .cta-card {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(74,127,165,0.06));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px; padding: 36px; text-align: center;
+      margin-top: 28px; position: relative; overflow: hidden;
+    }
+    .cta-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; margin-bottom: 10px;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-size: 14px; color: var(--muted);
+      margin-bottom: 28px; line-height: 1.6;
+    }
+    .cta-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+      color: #0A0A0F; border: none; border-radius: 12px;
+      padding: 16px 32px;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s; margin-bottom: 12px;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.35);
+    }
+    .cta-btn-secondary {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: transparent; color: var(--muted);
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .cta-btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+    .disclaimer {
+      font-size: 11px; color: rgba(138,135,153,0.5);
+      margin-top: 16px; line-height: 1.5;
+    }
+
+    /* ── Error ── */
+    .error-msg {
+      background: rgba(201,76,76,0.1); border: 1px solid rgba(201,76,76,0.3);
+      border-radius: 10px; padding: 14px 18px;
+      font-size: 13px; color: #E07070; margin-top: 16px; line-height: 1.5;
+    }
+    .restart-btn {
+      display: block; width: 100%; margin-top: 20px;
+      background: transparent; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; color: var(--muted);
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .restart-btn:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .options-grid.two-col { grid-template-columns: 1fr; }
+      .question-card { padding: 24px 20px; }
+      .cta-card { padding: 28px 20px; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="tool-root">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <div class="content-wrap">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="brand-tag"><span class="brand-dot"></span> Apex Learning Network</div>
+      <h1 class="hero-title">Your <em>AI Admission</em><br>Readiness Report</h1>
+      <p class="hero-sub">Answer 7 quick questions. Get a personalised college shortlist + admission strategy — free, in 60 seconds.</p>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-section">
+      <div class="step-counter" id="step-counter">Step 1 of 7</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      <div id="question-card" class="question-card"></div>
+      <div class="nav-row">
+        <button class="btn-back hidden" id="btn-back" onclick="prevStep()">← Back</button>
+        <button class="btn-next" id="btn-next" onclick="nextStep()" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- Loading Section -->
+    <div id="loading-section" class="loading-screen hidden">
+      <div class="loading-orb">
+        <div class="loading-ring"></div>
+        <div class="loading-ring"></div>
+        <div class="loading-dot"></div>
+      </div>
+      <div class="hero-title" style="font-size:28px">Analysing your <em>profile</em>...</div>
+      <p style="color:var(--muted);font-size:14px;margin-top:8px">Our AI is shortlisting colleges just for you</p>
+      <ul class="loading-steps" id="loading-steps"></ul>
+    </div>
+
+    <!-- Error Section -->
+    <div id="error-section" class="hidden">
+      <div class="error-msg" id="error-msg"></div>
+      <a id="error-wa-btn" href="#" target="_blank" class="cta-btn" style="margin-top:20px">💬 WhatsApp Us Instead</a>
+      <button class="restart-btn" onclick="restartQuiz()">← Start Over</button>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-section" class="result-screen hidden"></div>
+
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: "name", type: "text",
+    question: "What's your name?",
+    sub: "We'll personalise your report just for you.",
+    placeholder: "e.g. Arjun Sharma"
+  },
+  {
+    id: "stream", type: "options",
+    question: "Which stream are you pursuing?",
+    sub: "Your current or completed course in PU / 12th",
+    cols: 2,
+    options: [
+      { value: "pcm",      label: "PCM (Science)",         icon: "⚗️" },
+      { value: "pcb",      label: "PCB (Science)",          icon: "🧬" },
+      { value: "commerce", label: "Commerce",               icon: "📊" },
+      { value: "arts",     label: "Arts / Humanities",      icon: "🎨" }
+    ]
+  },
+  {
+    id: "marks", type: "options",
+    question: "What is your expected or actual marks range?",
+    sub: "In percentage across your board exams",
+    cols: 1,
+    options: [
+      { value: "90plus",   label: "90%+ (Distinction)",    icon: "🏆" },
+      { value: "80to90",   label: "80–90% (High Merit)",   icon: "⭐" },
+      { value: "70to80",   label: "70–80% (Merit)",        icon: "✅" },
+      { value: "60to70",   label: "60–70% (Pass)",         icon: "📝" },
+      { value: "below60",  label: "Below 60%",             icon: "📌" }
+    ]
+  },
+  {
+    id: "target", type: "options",
+    question: "Which course are you targeting for admission?",
+    cols: 2,
+    options: [
+      { value: "btech",      label: "B.Tech / BE (Engineering)",    icon: "🔧" },
+      { value: "mbbs",       label: "MBBS / BDS (Medical)",         icon: "🏥" },
+      { value: "bba_mba",    label: "BBA / MBA (Management)",       icon: "💼" },
+      { value: "bsc_nursing",label: "B.Sc Nursing / Allied Health", icon: "💊" },
+      { value: "law",        label: "LLB / BA LLB (Law)",           icon: "⚖️" },
+      { value: "bcom_ca",    label: "B.Com / CA Foundation",        icon: "📑" }
+    ]
+  },
+  {
+    id: "budget", type: "options",
+    question: "What is your annual fee budget?",
+    sub: "Including tuition, not hostel",
+    cols: 2,
+    options: [
+      { value: "under2",  label: "Under ₹2 Lakh/yr",  icon: "💰" },
+      { value: "2to5",    label: "₹2–5 Lakh/yr",      icon: "💰" },
+      { value: "5to10",   label: "₹5–10 Lakh/yr",     icon: "💰" },
+      { value: "above10", label: "Above ₹10 Lakh/yr", icon: "💰" }
+    ]
+  },
+  {
+    id: "preference", type: "options",
+    question: "What matters most when choosing a college?",
+    cols: 2,
+    options: [
+      { value: "placements",  label: "Placements & Salary",  icon: "💼" },
+      { value: "reputation",  label: "Brand & Reputation",   icon: "🏛️" },
+      { value: "location",    label: "Location in Bangalore",icon: "📍" },
+      { value: "fees",        label: "Affordable Fees",      icon: "📉" }
+    ]
+  },
+  {
+    id: "route", type: "options",
+    question: "Are you open to management quota / direct admission?",
+    sub: "Management quota offers confirmed seats without cutoff pressure",
+    cols: 1,
+    options: [
+      { value: "yes_open",   label: "Yes, I'm open to it",     icon: "✅" },
+      { value: "need_info",  label: "Need more information",   icon: "🤔" },
+      { value: "merit_only", label: "Prefer merit seat only",  icon: "📋" }
+    ]
+  }
+];
+
+const LOADING_STEPS = [
+  "Analysing your academic profile...",
+  "Matching with 40+ Bangalore colleges...",
+  "Calculating admission probability...",
+  "Generating personalised insights...",
+  "Preparing your report..."
+];
+
+const LABELS = {
+  stream:  { pcm:"PCM", pcb:"PCB", commerce:"Commerce", arts:"Arts" },
+  marks:   { "90plus":"90%+", "80to90":"80–90%", "70to80":"70–80%", "60to70":"60–70%", "below60":"Below 60%" },
+  target:  { btech:"B.Tech / BE", mbbs:"MBBS / BDS", bba_mba:"BBA / MBA", bsc_nursing:"B.Sc Nursing", law:"LLB / BA LLB", bcom_ca:"B.Com / CA" },
+  budget:  { under2:"Under ₹2L/yr", "2to5":"₹2–5L/yr", "5to10":"₹5–10L/yr", above10:"Above ₹10L/yr" }
+};
+
+let currentStep = 0;
+let answers = {};
+
+function getWhatsAppUrl(name) {
+  return `https://wa.me/916002452250?text=Hi%20Apex%20Learning%20Network!%20I%20just%20completed%20the%20AI%20Admission%20Readiness%20Quiz.%20My%20name%20is%20${encodeURIComponent(name||"")}%20and%20I%20want%20to%20know%20more%20about%20admissions%20in%202026.`;
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentStep];
+  const card = document.getElementById("question-card");
+  const total = QUESTIONS.length;
+  const pct = (currentStep / total) * 100;
+
+  document.getElementById("step-counter").textContent = `Step ${currentStep+1} of ${total}`;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("btn-back").classList.toggle("hidden", currentStep === 0);
+  document.getElementById("btn-next").textContent = currentStep === total-1 ? "✨ Generate My Report" : "Continue →";
+
+  let optionsHTML = "";
+  if (q.type === "text") {
+    optionsHTML = `<input class="text-input" id="text-input" type="text" placeholder="${q.placeholder||""}" value="${answers[q.id]||""}" oninput="handleText(this.value)" onkeydown="handleEnter(event)" autocomplete="off" />`;
+  } else {
+    const gridClass = q.cols === 2 ? "options-grid two-col" : "options-grid";
+    const btns = q.options.map(opt => {
+      const sel = answers[q.id] === opt.value ? "selected" : "";
+      return `<button class="option-btn ${sel}" onclick="selectOption('${q.id}','${opt.value}')">
+        <span class="option-icon">${opt.icon}</span>${opt.label}
+      </button>`;
+    }).join("");
+    optionsHTML = `<div class="${gridClass}">${btns}</div>`;
+  }
+
+  card.innerHTML = `
+    <div class="q-number">Question ${String(currentStep+1).padStart(2,"0")}</div>
+    <div class="q-text">${q.question}</div>
+    ${q.sub ? `<div class="q-sub">${q.sub}</div>` : ""}
+    ${optionsHTML}
+  `;
+
+  // Remove re-animation by re-inserting the node
+  card.style.animation = "none";
+  requestAnimationFrame(() => { card.style.animation = ""; });
+
+  checkCanProceed();
+  if (q.type === "text") {
+    setTimeout(() => { const el = document.getElementById("text-input"); if(el) el.focus(); }, 50);
+  }
+}
+
+function handleText(val) {
+  answers[QUESTIONS[currentStep].id] = val;
+  checkCanProceed();
+}
+
+function handleEnter(e) {
+  if (e.key === "Enter" && !document.getElementById("btn-next").disabled) nextStep();
+}
+
+function selectOption(qId, val) {
+  answers[qId] = val;
+  renderQuestion();
+}
+
+function checkCanProceed() {
+  const q = QUESTIONS[currentStep];
+  const val = answers[q.id] || "";
+  const ok = q.type === "text" ? val.trim().length >= 2 : !!val;
+  document.getElementById("btn-next").disabled = !ok;
+}
+
+function nextStep() {
+  if (currentStep < QUESTIONS.length - 1) {
+    currentStep++;
+    renderQuestion();
+  } else {
+    startGeneration();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) { currentStep--; renderQuestion(); }
+}
+
+function restartQuiz() {
+  currentStep = 0;
+  answers = {};
+  show("quiz-section");
+  hide("loading-section");
+  hide("error-section");
+  hide("result-section");
+  renderQuestion();
+}
+
+function show(id) { document.getElementById(id).classList.remove("hidden"); }
+function hide(id) { document.getElementById(id).classList.add("hidden"); }
+
+async function startGeneration() {
+  hide("quiz-section");
+  show("loading-section");
+
+  const stepsEl = document.getElementById("loading-steps");
+  stepsEl.innerHTML = LOADING_STEPS.map((s,i) =>
+    `<li class="loading-step" id="ls-${i}"><div class="step-check" id="sc-${i}"></div>${s}</li>`
+  ).join("");
+
+  for (let i = 0; i < LOADING_STEPS.length; i++) {
+    await delay(700);
+    if (i > 0) {
+      document.getElementById(`ls-${i-1}`).classList.remove("active");
+      document.getElementById(`ls-${i-1}`).classList.add("done");
+      document.getElementById(`sc-${i-1}`).textContent = "✓";
+    }
+    document.getElementById(`ls-${i}`).classList.add("active");
+  }
+
+  try {
+    const report = await callClaudeAPI();
+    await delay(400);
+    hide("loading-section");
+    renderResult(report);
+    show("result-section");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch(e) {
+    hide("loading-section");
+    document.getElementById("error-msg").textContent = "⚠️ We couldn't generate your report right now. Please try again or WhatsApp us directly.";
+    document.getElementById("error-wa-btn").href = getWhatsAppUrl(answers.name);
+    show("error-section");
+  }
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function callClaudeAPI() {
+  const streamLabel  = { pcm:"PCM (Science)", pcb:"PCB (Science)", commerce:"Commerce", arts:"Arts/Humanities" }[answers.stream];
+  const marksLabel   = LABELS.marks[answers.marks];
+  const courseLabel  = { btech:"B.Tech/BE Engineering", mbbs:"MBBS/BDS Medical", bba_mba:"BBA/MBA Management", bsc_nursing:"B.Sc Nursing", law:"LLB/BA LLB Law", bcom_ca:"B.Com/CA Foundation" }[answers.target];
+  const budgetLabel  = LABELS.budget[answers.budget];
+
+  const prompt = `You are an expert college admission counsellor for Bangalore, India, working for Apex Learning Network. A student has filled a readiness quiz. Generate a personalised Admission Readiness Report for 2026 admissions.
+
+Student Profile:
+- Name: ${answers.name}
+- Stream: ${streamLabel}
+- Marks Range: ${marksLabel}
+- Target Course: ${courseLabel}
+- Annual Fee Budget: ${budgetLabel}
+- Priority: ${answers.preference}
+- Open to Management Quota: ${answers.route}
+
+Return ONLY a valid JSON object (no markdown, no explanation) with this exact structure:
+{
+  "readinessScore": <number 0-100>,
+  "readinessLevel": "<High|Medium|Low>",
+  "headline": "<one powerful personalised sentence about their chances>",
+  "colleges": [
+    { "name": "<real Bangalore college name>", "course": "<specific course>", "chance": "<High|Medium|Reach>", "feeRange": "<e.g. ₹1.8–2.5L/yr>", "highlight": "<one unique selling point>" }
+  ],
+  "insights": [
+    { "icon": "<emoji>", "text": "<actionable insight with **bold** key phrase>" },
+    { "icon": "<emoji>", "text": "<actionable insight with **bold** key phrase>" },
+    { "icon": "<emoji>", "text": "<actionable insight with **bold** key phrase>" }
+  ],
+  "urgencyNote": "<one sentence about 2026 seat availability urgency>"
+}
+
+Rules:
+- colleges: 4-5 real Bangalore colleges matching course and budget
+- chance reflects marks vs typical cutoffs
+- insights specific to their profile
+- readinessScore: 75-95 for 80%+, 55-74 for 70-80%, 35-54 for 60-70%, 20-40 for below 60%
+- if open to management quota, include 1-2 MQ-specific colleges
+- use real college names: RVCE, MSRIT, BMS, PES University, CHRIST University, Jain University, CMR University, New Horizon, Presidency University, Ramaiah, KLE, etc.`;
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+
+  if (!res.ok) throw new Error("API error");
+  const data = await res.json();
+  const text = (data.content || []).map(b => b.text || "").join("");
+  const clean = text.replace(/```json|```/g, "").trim();
+  return JSON.parse(clean);
+}
+
+function getScoreColor(score) {
+  return score >= 70 ? "var(--green)" : score >= 45 ? "var(--gold)" : "var(--orange)";
+}
+
+function renderResult(report) {
+  const name = answers.name || "Student";
+  const waUrl = getWhatsAppUrl(name);
+  const score = report.readinessScore || 0;
+  const color = getScoreColor(score);
+  const radius = 40;
+  const circ = 2 * Math.PI * radius;
+  const dash = (score / 100) * circ;
+  const lvl = (report.readinessLevel || "medium").toLowerCase();
+
+  const badgeEmoji = lvl === "high" ? "✅" : lvl === "medium" ? "⭐" : "📌";
+
+  const collegesHTML = (report.colleges || []).map(c => {
+    const chanceClass = { high:"chance-high", medium:"chance-medium", reach:"chance-reach" }[c.chance?.toLowerCase()] || "chance-medium";
+    return `<div class="college-card">
+      <div>
+        <div class="college-name">${c.name}</div>
+        <div class="college-meta">${c.course}<br><span class="college-highlight">★ ${c.highlight}</span></div>
+      </div>
+      <div class="college-chance">
+        <div class="chance-pill ${chanceClass}">${c.chance}</div>
+        <div class="college-fee">${c.feeRange}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  const insightsHTML = (report.insights || []).map(ins => `
+    <div class="insight-card">
+      <div class="insight-icon">${ins.icon}</div>
+      <div class="insight-text">${ins.text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</div>
+    </div>`).join("");
+
+  const summaryRows = [
+    ["Stream",        LABELS.stream[answers.stream]],
+    ["Target Course", LABELS.target[answers.target]],
+    ["Marks Range",   LABELS.marks[answers.marks]],
+    ["Budget",        LABELS.budget[answers.budget]]
+  ].map(([k,v]) => `<div class="summary-row"><span class="summary-key">${k}</span><span class="summary-val">${v}</span></div>`).join("");
+
+  document.getElementById("result-section").innerHTML = `
+    <div class="ai-badge"><span class="ai-dot"></span> AI-Generated Report • Apex Learning Network • 2026</div>
+
+    <div class="result-header">
+      <div class="score-circle-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="${radius}" fill="none" stroke="var(--border)" stroke-width="6"/>
+          <circle cx="50" cy="50" r="${radius}" fill="none" stroke="${color}" stroke-width="6"
+            stroke-dasharray="${dash} ${circ}" stroke-linecap="round"
+            style="transition:stroke-dasharray 1s ease"/>
+        </svg>
+        <div class="score-number">
+          <span class="score-val" style="color:${color}">${score}</span>
+          <span class="score-lbl">/100</span>
+        </div>
+      </div>
+      <div class="result-name">${name}'s Admission Readiness Report</div>
+      <div style="margin-top:12px">
+        <span class="readiness-badge badge-${lvl}">${badgeEmoji} ${report.readinessLevel} Readiness</span>
+      </div>
+      <p class="result-headline">"${report.headline}"</p>
+    </div>
+
+    <div class="report-summary">${summaryRows}</div>
+
+    <div class="section-title">🏛️ Your College Shortlist</div>
+    ${collegesHTML}
+
+    <div class="section-title" style="margin-top:28px">💡 Your Action Plan</div>
+    ${insightsHTML}
+
+    ${report.urgencyNote ? `<div class="urgency-note"><span>⏳</span><span>${report.urgencyNote}</span></div>` : ""}
+
+    <div class="cta-card">
+      <div class="cta-title">Ready to <em>Secure Your Seat?</em></div>
+      <div class="cta-sub">Our counsellors have helped 500+ students get confirmed admissions in Bangalore. Book a free 15-minute call — no pressure, just clarity.</div>
+      <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="cta-btn">💬 WhatsApp Apex — Free Counselling</a>
+      <a href="tel:+916002452250" class="cta-btn-secondary">📞 Call Now: +91 60024 52250</a>
+      <div class="disclaimer">This report is AI-generated and indicative. Actual eligibility depends on board results, entrance scores, and seat availability.<br>Apex Learning Network | Bangalore | apexlearningnetworks@gmail.com</div>
+    </div>
+
+    <button class="restart-btn" onclick="restartQuiz()">← Retake Quiz</button>
+  `;
+}
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
